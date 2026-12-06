@@ -7,7 +7,28 @@
 
 ## Problem & Solution
 
-Everyday users — especially students and older family members — routinely receive urgent SMS alerts, WhatsApp forwards, lookalike links, fake banking pages, and suspicious emails threatening KYC blocks, parcel holds, or "digital arrest", yet most tools either inspect URLs alone (missing link-free OTP/UPI traps), show opaque risk scores in technical English, or behave like unverified chatbots that can invent quotes or transmit unmasked personal details. **AI Scam Shield** is a text-and-structure digital safety web app with four inspection modes (**Message Review**, **Link Check**, **Website Check**, and **Email Analysis**) across **13 languages** (English plus 12 Indian languages, including right-to-left Urdu): it runs instant deterministic rule checks locally without ever opening submitted links, masks sensitive details before optional server-side Google Gemini review, verifies every AI quote character-by-character against the submitted text, and guides safer decisions through numbered plain-language steps.
+**Pause before you click, reply, or pay.**
+
+Scams exploit urgency. A text may threaten a KYC block, a WhatsApp forward may contain a suspicious link, an email may impersonate a trusted sender, or a fake offer may promise an unrealistic reward. People need to see why content looks risky and what to do next.
+
+AI Scam Shield helps users review suspicious messages, links, website text, and emails. It combines deterministic checks with optional Gemini explanations and organizes each result around three clear stages: DETECT, EXPLAIN, and PREVENT.
+
+## What makes this project different
+
+- **Scam X-Ray:** EXPLAIN renders submitted content as non-clickable text, separates rule-detected from AI-identified findings, and pairs verified quotes with plain-language reasons.
+- **Transparent, guarded assessment:** DETECT presents the rule-based indicator score and its breakdown separately from assessment confidence. Optional Gemini can explain the evidence but cannot change the score; every proposed AI quote must match the submitted content. If Gemini is unavailable, the app labels the result as rule-based only.
+- **Privacy-aware URL checks:** Emails, phone numbers, 12-digit IDs, account numbers, and OTP/PIN codes are masked before optional Gemini analysis. Submitted URLs are checked by structure only; the app never opens or fetches them.
+- **Designed for Indian users:** Four modes—Message Review, Link Check, Website Check, and Email Analysis—and 13 language options (English plus 12 Indian languages), with Hinglish and Telugu examples and right-to-left support for Urdu.
+- **Safer next steps:** PREVENT gives users a recommended safer decision, prioritized numbered actions, a **‘Spot this next time’** tip, and India’s 1930 helpline and cybercrime.gov.in.
+
+> **Honest scope:** Results are guidance, not a guarantee. Submitted URLs are never opened, and live website reputation checks are not included.
+
+
+
+## Quick judge walkthrough
+
+Open the live demo and choose **Phishing Message (SMS)**. Follow **01 DETECT** for the risk verdict, category, score breakdown, and separate confidence; **02 EXPLAIN** for quoted evidence and why it appears risky; then **03 PREVENT** for prioritized next steps. The three-minute demo below also covers URL checks, multilingual use, a legitimate message, an ambiguous message, and a prompt-injection attempt.
+
 
 ---
 
@@ -105,15 +126,15 @@ No tool catches every scam. Treat results as guidance, not a guarantee.
 
 ## Scope and Limitations
 
-- **Text & URL-Structure Scope Only:** Users paste message, email, URL, or webpage text for analysis. QR codes, screenshots, voice or calls, and phone-number reputation are **not** supported in this version, and submitted links are never opened by design:
+- **Text and URL structure only:** Users can paste a message, email, URL, or webpage text for analysis. QR codes, screenshots, voice or call analysis, and phone-number reputation checks are not supported in this version. Submitted links are never opened by design:
   - **QR Code Scanning:** Not supported in this version — cannot decode QR code images or inspect UPI payloads embedded inside QR graphics.
   - **Screenshot / Image Analysis:** Not supported in this version — cannot read text from uploaded images or screenshots (OCR is not built in).
   - **Voice / Call Analysis:** Not supported in this version — cannot listen to phone calls, audio clips, or voice notes for scam cues.
   - **Phone-Number Reputation:** Not supported in this version — does not look up caller IDs or check phone numbers against live spam databases.
   - **Live Website Reputation:** Submitted links and websites are never opened, visited, fetched, or checked against live threat feeds or domain-age registries by design.
 - **Translations:** Interface packs and localized rule/fallback copy across all 13 languages are AI-generated and have **not** yet been reviewed by native speakers. Newly added Playbook, Scam-Type Label, and Coverage Map copy is localized in English, Hindi, and Telugu and is visibly marked **Shown in English** in the other 10 languages.
-- **Accessibility Testing:** Automated DOM, keyboard, ARIA, and Urdu RTL checks pass, but manual assistive screen-reader testing by a person (NVDA, VoiceOver, TalkBack) has **not** yet been completed.
-- **Rate Limiting (`server/rateLimit.ts`):** Uses a bounded per-process in-memory sliding-window limiter (`20 requests/minute/IP`). Counters reset on restart and are not shared across multiple server instances.
+- **Accessibility testing:** Automated checks for DOM behavior, keyboard access, ARIA, and Urdu RTL pass. Manual screen-reader testing with NVDA, VoiceOver, or TalkBack has not yet been completed.
+- **Rate limiting (`server/rateLimit.ts`):** The server uses a bounded, per-process in-memory sliding-window limiter (20 requests per minute per IP). Counters reset on restart and are not shared across server instances.
 
 ---
 
