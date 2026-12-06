@@ -18,7 +18,7 @@ AI Scam Shield helps users review suspicious messages, links, website text, and 
 - **Scam X-Ray:** EXPLAIN renders submitted content as non-clickable text, separates rule-detected from AI-identified findings, and pairs verified quotes with plain-language reasons.
 - **Transparent, guarded assessment:** DETECT presents the rule-based indicator score and its breakdown separately from assessment confidence. Optional Gemini can explain the evidence but cannot change the score; every proposed AI quote must match the submitted content. If Gemini is unavailable, the app labels the result as rule-based only.
 - **Privacy-aware URL checks:** Emails, phone numbers, 12-digit IDs, account numbers, and OTP/PIN codes are masked before optional Gemini analysis. Submitted URLs are checked by structure only; the app never opens or fetches them.
-- **Designed for Indian users:** Four modes—Message Review, Link Check, Website Check, and Email Analysis—and 13 language options (English plus 12 Indian languages), with Hinglish and Telugu examples and right-to-left support for Urdu.
+- **Designed for Indian users:** Four modes—Message Review, Link Check, Website Check, and Email Analysis—and 13 language options (English plus 12 Indian languages), with Hindi and Telugu examples and right-to-left support for Urdu.
 - **Safer next steps:** PREVENT gives users a recommended safer decision, prioritized numbered actions, a **‘Spot this next time’** tip, and India’s 1930 helpline and cybercrime.gov.in.
 
 > **Honest scope:** Results are guidance, not a guarantee. Submitted URLs are never opened, and live website reputation checks are not included.
@@ -89,7 +89,7 @@ npm run build  # Vite production client bundle
 ```
 
 Test suites included in `tests/`:
-- `tests/engine.test.ts` — Deterministic rules, Hinglish + all 13 languages, PII masking, X-Ray escaping, unknown-URL calibrated caution, AI guardrails, prompt-injection resistance, and accessibility/RTL checks.
+- `tests/engine.test.ts` — Deterministic rules, all 13 language options, PII masking, X-Ray escaping, unknown-URL calibrated caution, AI guardrails, prompt-injection resistance, and accessibility/RTL checks.
 - `tests/api.test.ts` — `/api/health`, `/api/analyze`, input length limits, malformed JSON handling, rate limiting, security headers, and honest fallback when `GEMINI_API_KEY` is absent.
 - `tests/stage1.test.ts` — Deterministic Scam Playbook matches (true/false positives), UPI "receive money" PIN trap rule, and localization fallbacks.
 - `tests/labelsCoverage.test.ts` — All 11 scam-type labels (true/false positives, score/verdict invariance, backtracking speed guard), Coverage Map Honesty Gate, and sample arithmetic.
@@ -142,7 +142,7 @@ No tool catches every scam. Treat results as guidance, not a guarantee.
 
 1. **0:00–0:30 — Clear Scam (`Phishing Message (SMS)`):** On the initial screen, click **Phishing Message (SMS)** inside the one-click example bar. Show **01 DETECT** (`Likely scam`, `100 / 100`, `Impersonation` + `Account Block / KYC Scam` labels, expandable **"How this score was calculated"** table), **02 EXPLAIN** (non-clickable Scam X-Ray highlights + Rule vs. AI separation + Scam Playbook Match), and **03 PREVENT** (numbered steps, `1930` / `cybercrime.gov.in`, **Copy warning for family**).
 2. **0:30–1:00 — Lookalike Link (`Fraudulent-Looking Link`):** Click **Fraudulent-Looking Link** (switches to **Link Check** mode). Show structural inspection (`Likely scam`, `78 / 100`) of the lookalike subdomain, `.xyz` TLD, and unencrypted `http://` without ever opening the link.
-3. **1:00–1:30 — Hinglish / Telugu & Urdu RTL:** Click **Hinglish KYC Alert (WhatsApp)** (auto-switches UI to **हिन्दी**, returns `Likely scam`, `60 / 100`, localized explanation and verbatim quotes). Optionally select **اردو (Urdu)** in the **Language (13)** dropdown to show right-to-left layout (`dir="rtl"`) with left-to-right isolated quotes. Switch back to **English**.
+3. **1:00–1:30 — Hindi, Telugu & Urdu RTL:** With an analysis result open, select **हिन्दी (Hindi)** and **తెలుగు (Telugu)** from the **Language (13)** dropdown to show localized guidance. Then select **اردو (Urdu)** to show the right-to-left layout (`dir="rtl"`) with left-to-right isolated quotes. Switch back to **English**.
 4. **1:30–2:00 — Legitimate Message:** Click **Legitimate Message** (`No strong warning signs`, `0 / 100`) to show calm Trust Blue styling (never misleading green or "% safe") and honest non-guarantee wording.
 5. **2:00–2:30 — Ambiguous Message:** Scroll to **Fictional sample examples** (or click **Examples (16)**) and click **Ambiguous Case**. Show **`Can't tell from this content`** (`0 / 100`, `Low` confidence) along with **"What cannot be determined from this content"** and **"What to verify before acting"**.
 6. **2:30–3:00 — Prompt-Injection Attempt:** Click **New Check**, select **Message Review**, paste:
