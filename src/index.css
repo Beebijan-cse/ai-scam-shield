@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Gujarati", "Noto Sans Arabic", "Noto Sans Kannada", "Noto Sans Oriya", "Noto Sans Malayalam", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Gujarati", "Noto Sans Arabic", "Noto Sans Kannada", "Noto Sans Oriya", "Noto Sans Malayalam", "Noto Sans Gurmukhi", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Purposeful Multi-Gradient Consumer Cybersecurity Palette
+     - Hero & Shield Command Identity: Deep Midnight Navy -> Royal Sapphire -> Ocean Cobalt
+     - Active Scan CTA & Progress: Electric Azure -> Royal Cobalt -> Deep Indigo (with warm amber scan sweep)
+     - Scam Warnings: Crimson -> Burnt Coral-Orange -> Warm Amber
+     - Uncertain / Ambiguous: Cool Slate -> Muted Indigo (dashed border)
+     - No Strong Warning Signs: Calm Deep Sapphire -> Clear Ocean Blue (zero green/emerald/teal) */
+  --color-canvas: #E5EEF9;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #1E293B;
+  --color-ink-muted: #475569;
+  --color-hero-navy: #07122E;
+  --color-hero-sapphire: #14306E;
+  --color-hero-cobalt: #1D4ED8;
+  --color-risk-coral: #B91C1C;
+  --color-risk-orange: #C2410C;
+  --color-risk-amber: #B45309;
+  --color-calm-blue: #1D4ED8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: #0F172A;
+    background-color: #E4ECF7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[dir="rtl"] body {
+    line-height: 1.8;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.65;
+    color: #0F172A;
+    background: linear-gradient(180deg, #E2EBF6 0%, #EEF3FA 46%, #E3ECF7 100%);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+*:focus-visible {
+  outline: 3px solid #1D4ED8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #FFFFFF;
+}
+
+header *:focus-visible,
+.hero-mesh-grid *:focus-visible,
+footer *:focus-visible {
+  outline: 3px solid #FDE047;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #07122E;
+}
+
+.bidi-isolate-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Luminous precision dot-grid overlay for the deep navy-sapphire command hero */
+.hero-mesh-grid {
+  background-image:
+    radial-gradient(rgba(186, 230, 253, 0.14) 1px, transparent 1px),
+    linear-gradient(128deg, #07122E 0%, #0F2459 42%, #193A85 74%, #262E82 100%);
+  background-size: 26px 26px, 100% 100%;
+}
+
+/* Compositor-only (transform / opacity) subtle radar sweep for the AI Shield */
+@keyframes shield-radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scan-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes scan-progress-slide-rtl {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-260%);
+  }
+}
+
+.shield-radar-orbit {
+  transform-origin: 72px 72px;
+  animation: shield-radar-sweep 10s linear infinite;
+}
+
+.shield-radar-orbit-scanning {
+  transform-origin: 72px 72px;
+  animation: shield-radar-sweep 2.2s linear infinite;
+}
+
+.scan-bar-indeterminate {
+  animation: scan-progress-slide 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+html[dir="rtl"] .scan-bar-indeterminate {
+  animation-name: scan-progress-slide-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shield-radar-orbit,
+  .shield-radar-orbit-scanning,
+  .scan-bar-indeterminate {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

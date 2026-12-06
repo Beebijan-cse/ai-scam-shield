@@ -1,0 +1,6 @@
+{
+  "name": "AI Scam Shield",
+  "description": "Detect, explain, and prevent digital scams across messages, links, websites, and emails with transparent rule checks and AI analysis in 13 languages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
