@@ -1,7 +1,7 @@
 # AI Scam Shield — Detect, Explain & Prevent Digital Scams
 
-**Live Demo:** `[LIVE_DEMO_URL_TBD]`  
-**Repository:** `[GITHUB_REPO_URL_TBD]`
+**Live Demo:** [Open AI Scam Shield](https://ai-scam-shield-9281.ai.studio) 
+**Repository:** [Public GitHub Repository](https://github.com/Beebijan-cse/ai-scam-shield)
 
 ---
 
