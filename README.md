@@ -2,7 +2,7 @@
 
 **Live Demo:** [Open AI Scam Shield](https://ai-scam-shield-9281.ai.studio)
 **Repository:** [Public GitHub Repository](https://github.com/Beebijan-cse/ai-scam-shield)
-"LinkedIn": [A.Beebijan](https://www.linkedin.com/in/a-beebijan-76703b42a/)
+LinkedIn: [A. Beebijan](https://www.linkedin.com/in/a-beebijan-76703b42a/)
 ---
 
 ## Problem & Solution
